@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Desarrolladores</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <h1>Lista de Desarrolladores</h1>
+
+    <a href="/desarrolladores/nuevo" class="btn btn-primary mb-3">
+        Agregar Desarrollador
+    </a>
+
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="desarrollador : ${desarrolladores}">
+            <td th:text="${desarrollador.id}"></td>
+            <td th:text="${desarrollador.nombre}"></td>
+
+            <td>
+                <a th:href="@{/desarrolladores/editar/{id}(id=${desarrollador.id})}"
+                   class="btn btn-warning btn-sm">
+                    Editar
+                </a>
+
+                <a th:href="@{/desarrolladores/eliminar/{id}(id=${desarrollador.id})}"
+                   class="btn btn-danger btn-sm">
+                    Eliminar
+                </a>
+            </td>
+        </tr>
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>
